@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamiche Narimane - Portfolio</title>
+<meta name="description" content="Portfolio de Hamiche Narimane, étudiante en Master 2 MIASHS (parcours Handi). Développement web accessible et inclusif. Recherche un stage de 6 mois à partir de février.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var s=JSON.parse(localStorage.getItem('a11y')||'{}');for(var k in s){if(s[k])document.documentElement.dataset[k]=s[k]}}catch(e){}</script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>
+<filter id="protan"><feColorMatrix values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+<filter id="deutan"><feColorMatrix values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+<filter id="tritan"><feColorMatrix values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+<filter id="mono"><feColorMatrix values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0"/></filter>
+<filter id="red"><feColorMatrix values="1.4 -0.2 -0.2 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+<filter id="green"><feColorMatrix values="1 0 0 0 0  -0.2 1.4 -0.2 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+</defs></svg>
+<a class="skip" href="#main-content">Aller au contenu principal</a>
+<header class="bar">
+  <a class="brand" href="#accueil"><span>N</span>arimane</a>
+  <nav aria-label="Navigation principale"><ul>
+    <li><a href="#accueil">Accueil</a></li><li><a href="#projects">Projets</a></li><li><a href="#about">À propos</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <a class="pill small" href="cv-narimane-hamiche.pdf" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M12 11v6m-3-3 3 3 3-3"/></svg> CV</a>
+</header>
+<nav class="crumb" aria-label="Fil d’Ariane"><ol><li>Portfolio</li><li id="crumb" aria-current="page">Accueil</li></ol></nav>
+
+<div id="a11y-panel" class="panel" role="dialog" aria-labelledby="a11y-title" hidden>
+  <div class="head"><h2 id="a11y-title" tabindex="-1">Accessibilité</h2><button type="button" id="reset">Réinitialiser</button></div>
+  <p class="note">Vos choix sont mémorisés sur cet appareil. La touche Échap ferme ce panneau.</p>
+  <h3>Lecture</h3>
+  <div class="row"><span id="l-size">Taille du texte</span><div role="group" aria-labelledby="l-size">
+    <button type="button" data-size="-1" aria-label="Réduire le texte">A-</button><button type="button" data-size="0" aria-label="Taille normale">A</button><button type="button" data-size="1" aria-label="Agrandir le texte">A+</button></div></div>
+  <div class="row"><span id="l-lh">Interligne</span><div role="group" aria-labelledby="l-lh">
+    <button type="button" class="opt" data-key="lh" data-val="" aria-pressed="true">Normal</button><button type="button" class="opt" data-key="lh" data-val="m" aria-pressed="false">Moyen</button><button type="button" class="opt" data-key="lh" data-val="l" aria-pressed="false">Grand</button></div></div>
+  <div class="row"><button type="button" class="tog" data-key="dys" aria-pressed="false">Police OpenDyslexic</button>
+  <button type="button" id="tts" aria-pressed="false">Lecture vocale</button></div>
+  <h3>Affichage</h3>
+  <div class="row"><button type="button" class="tog" data-key="contrast" aria-pressed="false">Contraste élevé</button>
+  <button type="button" class="tog" data-key="links" aria-pressed="false">Souligner les liens</button>
+  <button type="button" class="tog" data-key="calm" aria-pressed="false">Réduire les animations</button>
+  <button type="button" class="tog" data-key="cursor" aria-pressed="false">Curseur agrandi</button></div>
+  <h3>Couleurs</h3>
+  <div class="row"><button type="button" class="tog" data-key="dark" aria-pressed="false">Mode sombre</button>
+  <label for="cb">Filtre de daltonisme</label>
+  <select id="cb"><option value="">Aucun</option><option value="protan">Protanopie</option><option value="deutan">Deutéranopie</option><option value="tritan">Tritanopie</option><option value="mono">Monochromie</option><option value="red">Rehausser le rouge</option><option value="green">Rehausser le vert</option></select></div>
+  <h3>Navigation</h3>
+  <div class="row"><button type="button" class="tog" data-key="guide" aria-pressed="false">Guide de lecture</button></div>
+</div>
+<div id="guide" aria-hidden="true"></div>
+<button id="a11y-btn" class="fab" aria-expanded="false" aria-controls="a11y-panel" aria-label="Réglages d’accessibilité"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4.5" r="2.2"/><path d="M4 8.2h16v2.2h-6.2v3.4l2.3 6.7-2.1.7L12 15.4l-2 5.8-2.1-.7 2.3-6.7v-3.4H4z"/></svg></button>
+<button id="totop" class="fab top" aria-label="Retour en haut de la page" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button>
+
+<main id="main-content">
+<section id="accueil" class="hero" aria-labelledby="titre" data-name="Accueil">
+  <p class="eyebrow">Bienvenue dans mon portfolio</p>
+  <h1 id="titre">Du design à l’accessibilité</h1>
+  <p class="lead">Je crée des expériences web inclusives et centrées sur l’humain.</p>
+  <p class="cta"><a class="pill" href="#contact">Me contacter</a> <a class="pill alt" href="cv-narimane-hamiche.pdf" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M12 11v6m-3-3 3 3 3-3"/></svg> CV - Stage dès février</a></p>
+  <div class="tech" aria-labelledby="t-tech">
+    <h2 id="t-tech">Mes technologies</h2>
+    <div class="marq"><ul class="track"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" width="40" height="40" loading="lazy"><span>HTML5</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" width="40" height="40" loading="lazy"><span>CSS3</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="" width="40" height="40" loading="lazy"><span>TypeScript</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="40" height="40" loading="lazy"><span>React</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" width="40" height="40" loading="lazy"><span>Java</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt="" width="40" height="40" loading="lazy"><span>PHP</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/symfony/symfony-original.svg" alt="" width="40" height="40" loading="lazy"><span>Symfony</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" width="40" height="40" loading="lazy"><span>SQL</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" width="40" height="40" loading="lazy"><span>Figma</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jupyter/jupyter-original.svg" alt="" width="40" height="40" loading="lazy"><span>Jupyter</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" width="40" height="40" loading="lazy"><span>Tailwind</span></li></ul><ul class="track dup" aria-hidden="true"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" width="40" height="40" loading="lazy"><span>HTML5</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" width="40" height="40" loading="lazy"><span>CSS3</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="" width="40" height="40" loading="lazy"><span>TypeScript</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="40" height="40" loading="lazy"><span>React</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" width="40" height="40" loading="lazy"><span>Java</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt="" width="40" height="40" loading="lazy"><span>PHP</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/symfony/symfony-original.svg" alt="" width="40" height="40" loading="lazy"><span>Symfony</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" width="40" height="40" loading="lazy"><span>SQL</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" width="40" height="40" loading="lazy"><span>Figma</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jupyter/jupyter-original.svg" alt="" width="40" height="40" loading="lazy"><span>Jupyter</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" width="40" height="40" loading="lazy"><span>Tailwind</span></li></ul></div>
+  </div>
+</section>
+
+<section id="projects" class="dark" aria-labelledby="t-projets" data-name="Projets">
+  <div class="wrap">
+  <h2 id="t-projets" class="big">Chaque projet est un nouveau défi à relever.</h2>
+  <p class="sub">Conception, code, accessibilité, itération.</p>
+  <ul class="grid">
+    <li><article class="card"><h3>Tadamoun</h3><p class="kick">Site d’une association humanitaire</p><p>Site de 16 pages créé de zéro pour une association d’Aubervilliers, avec panneau d’administration et widget d’accessibilité (zoom, contraste, police dyslexie, lecture audio). Travail sur le RGAA 4.1.2.</p><ul class="chips"><li>HTML/CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li><li>RGAA</li></ul></article></li>
+    <li><article class="card"><h3>USIDATU</h3><p class="kick">Projet collaboratif, en cours</p><p>Projet technique avec l’USIDATU (Pitié-Salpêtrière) pour des enfants autistes : dispositif de stimulation sensorielle D2C2S et outils de planning visuel à pictogrammes.</p><ul class="chips"><li>Arduino</li><li>Android</li><li>IA</li><li>Conception inclusive</li></ul></article></li>
+    <li><article class="card"><h3>FreshMatch</h3><p class="kick">Application anti-gaspillage</p><p>Application web pour lutter contre le gaspillage alimentaire avec Symfony, Twig et une architecture MVC.</p><ul class="chips"><li>Symfony</li><li>Twig</li><li>MVC</li><li>PHP</li></ul></article></li>
+    <li><article class="card"><h3>StudyBoost</h3><p class="kick">Application d’apprentissage</p><p>Application d’aide à l’apprentissage conçue avec la méthode Design Thinking dans le cadre du Master Handi.</p><ul class="chips"><li>Design Thinking</li><li>UX</li></ul></article></li>
+    <li><article class="card"><h3>Projet IHM</h3><p class="kick">Amélioration ergonomique</p><p>Analyse d’un site non ergonomique (Craigslist), collecte de retours utilisateurs et refonte de l’interface avec JavaFX.</p><ul class="chips"><li>IHM</li><li>UX Design</li><li>JavaFX</li></ul></article></li>
+    <li><article class="card"><h3>MonEquilibre+</h3><p class="kick">Application de bien-être</p><p>Application Java Swing de suivi du bien-être, avec sauvegarde dans des fichiers et plusieurs écrans.</p><ul class="chips"><li>Java</li><li>Swing</li><li>POO</li></ul></article></li>
+    <li><article class="card"><h3>Jeu d’échecs</h3><p class="kick">Application Java</p><p>Jeu d’échecs complet en Java avec programmation orientée objet, classes abstraites et polymorphisme.</p><ul class="chips"><li>Java</li><li>POO</li><li>Algorithmes</li></ul></article></li>
+    <li><article class="card"><h3>Détection de locuteur</h3><p class="kick">Traitement du signal</p><p>Détection de la parole et classification homme/femme à partir d’un fichier audio WAV, en Python (spectrogramme, seuillage, segmentation).</p><ul class="chips"><li>Python</li><li>pandas</li><li>SciPy</li></ul></article></li>
+  </ul>
+  <h3 class="mid">Compétences clés</h3>
+  <ul class="chips big-chips"><li>Accessibilité WCAG / RGAA</li><li>Développement web</li><li>UX Design</li><li>Java / POO</li><li>Symfony / PHP</li></ul>
+  </div>
+</section>
+
+<section id="about" class="light" aria-labelledby="t-about" data-name="À propos">
+  <div class="wrap narrow">
+  <h2 id="t-about" class="big">À propos de moi</h2>
+  <p>Étudiante en Master 2 MIASHS, parcours Handi, à l’Université Paris 8, je me spécialise dans la conception de solutions numériques accessibles.</p>
+  <p>Passée par la MIASHS puis la licence MIAGE à Paris 1 Panthéon-Sorbonne, j’allie compétences techniques et sensibilité humaine pour créer des expériences web inclusives. Je pratique aussi la Langue des Signes Française (LSF) et j’ai effectué un stage de 3 mois chez chyll.ia sur un CRM intégrant de l’IA.</p>
+  <ul class="chips center"><li>Conception inclusive</li><li>UX accessible</li><li>Base de données</li><li>Gestion de projet</li></ul>
+  <p><a class="pill" href="#contact">Me contacter</a></p>
+  </div>
+</section>
+
+<section id="contact" class="dark" aria-labelledby="t-contact" data-name="Contact">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow l">Contact</p>
+      <h2 id="t-contact" class="big left">Travaillons ensemble</h2>
+      <p>Recherche un stage à partir de février de 6 mois. N’hésitez pas à me contacter.</p>
+      <ul class="bul">
+        <li><a href="mailto:narimanehamiche4@gmail.com">narimanehamiche4@gmail.com</a></li>
+        <li><a href="cv-narimane-hamiche.pdf" download>CV (PDF)</a></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <div class="two-in"><p><label for="nom">Nom</label><input id="nom" autocomplete="name" placeholder="Votre nom" required aria-describedby="err"></p>
+      <p><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="votre@email.com" required aria-describedby="err"></p></div>
+      <p><label for="msg">Message</label><textarea id="msg" rows="5" placeholder="Décrivez votre projet ou opportunité…" required aria-describedby="err"></textarea></p>
+      <p id="err" class="err" role="alert"></p>
+      <button class="pill" type="submit">Envoyer le message <span aria-hidden="true">→</span></button>
+      <p id="ok" role="status"></p>
+    </form>
+  </div>
+  <footer class="wrap"><p><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4.5" r="2.2"/><path d="M4 8.2h16v2.2h-6.2v3.4l2.3 6.7-2.1.7L12 15.4l-2 5.8-2.1-.7 2.3-6.7v-3.4H4z"/></svg> Conçu pour viser la conformité WCAG 2.2 niveau AA</p><p>© 2026 Hamiche Narimane</p></footer>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
